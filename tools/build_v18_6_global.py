@@ -1,20 +1,21 @@
 """
-N1 NextGen TV v19 (Pristine Global Edition)
+N1 NextGen TV v20 (Pristine Global Edition)
 =============================================
 - Full microG Ecosystem (Google Account login, FCM push, Google Maps/Auth API)
 - Pure Clean Baseline (No bulky 3rd-party player bloat in system partition)
 - Complete removal of PhiLauncher, PhiCloudBox, PhiDownloader, PhiNas*, and AuroraStore
+- NextGen Geek Launcher v1.1.0 built-in as sole default home (93.64 KB, 3 OLED clocks, live telemetry)
 - WebPush TV built-in (Drag-and-drop 1-click APK installer via browser)
-- 100% stable baseline (ATV Launcher Pro, WebView 119, NextGen Widget, Perfect TvSettings)
+- 100% stable baseline (WebView 119, NextGen Widget, Perfect TvSettings)
 """
 import os
 import subprocess
 import shutil
 import sys
 
-def build_v19_pristine_global():
+def build_v20_pristine_global():
     print("=" * 65)
-    print("  Building N1 NextGen TV v19 (Pristine Global Edition)")
+    print("  Building N1 NextGen TV v20 (Pristine Global Edition)")
     print("=" * 65)
 
     # 1. Update logo.PARTITION
@@ -31,9 +32,9 @@ def build_v19_pristine_global():
     shutil.copy2('extracted_aml/system_root/usr/keylayout/Generic.kl', 'build_rom/system_root/usr/keylayout/Generic.kl')
     shutil.copy2('extracted_aml/system_root/usr/keylayout/Vendor_0001_Product_0001.kl', 'build_rom/system_root/usr/keylayout/Vendor_0001_Product_0001.kl')
 
-    # 4. Prepare Core ATV APKs
-    os.makedirs('build_rom/system_root/app/ATVLauncher', exist_ok=True)
-    shutil.copy2('tools/re_tools/ATVLauncher_Custom_Hardcoded.apk', 'build_rom/system_root/app/ATVLauncher/ATVLauncher.apk')
+    # 4. Prepare Core APKs (NextGen Geek Launcher v1.1.0 Default Home & WebPush)
+    os.makedirs('build_rom/system_root/app/NextGenLauncher', exist_ok=True)
+    shutil.copy2('tools/NextGen_Launcher.apk', 'build_rom/system_root/app/NextGenLauncher/NextGenLauncher.apk')
 
     os.makedirs('build_rom/system_root/app/WebPush', exist_ok=True)
     shutil.copy2('tools/WebPush.apk', 'build_rom/system_root/app/WebPush/WebPush.apk')
@@ -44,11 +45,7 @@ def build_v19_pristine_global():
     os.makedirs('build_rom/system_root/app/NextGenWidget', exist_ok=True)
     shutil.copy2('tools/NextGen_TVWidget.apk', 'build_rom/system_root/app/NextGenWidget/NextGenWidget.apk')
 
-    # Generate master ATV database
-    print("[*] Generating master ATV Launcher database...")
     sys.path.insert(0, os.path.abspath('tools'))
-    from create_master_atv_db import create_master_db
-    create_master_db()
 
     # Prepare optimized bt_stack.conf from extracted_webpad (complete 72-line config)
     os.makedirs('build_rom/system_root/etc/bluetooth', exist_ok=True)
@@ -153,12 +150,12 @@ def build_v19_pristine_global():
         "set_inode_field /etc/security/mac_permissions.xml uid 0",
         "set_inode_field /etc/security/mac_permissions.xml gid 0",
 
-        "mkdir /app/ATVLauncher",
-        "set_inode_field /app/ATVLauncher mode 040755",
-        "write build_rom/system_root/app/ATVLauncher/ATVLauncher.apk /app/ATVLauncher/ATVLauncher.apk",
-        "set_inode_field /app/ATVLauncher/ATVLauncher.apk mode 0100644",
-        "set_inode_field /app/ATVLauncher/ATVLauncher.apk uid 0",
-        "set_inode_field /app/ATVLauncher/ATVLauncher.apk gid 0",
+        "mkdir /app/NextGenLauncher",
+        "set_inode_field /app/NextGenLauncher mode 040755",
+        "write build_rom/system_root/app/NextGenLauncher/NextGenLauncher.apk /app/NextGenLauncher/NextGenLauncher.apk",
+        "set_inode_field /app/NextGenLauncher/NextGenLauncher.apk mode 0100644",
+        "set_inode_field /app/NextGenLauncher/NextGenLauncher.apk uid 0",
+        "set_inode_field /app/NextGenLauncher/NextGenLauncher.apk gid 0",
 
         "mkdir /app/NextGenWidget",
         "set_inode_field /app/NextGenWidget mode 040755",
@@ -336,13 +333,13 @@ def build_v19_pristine_global():
     subprocess.run("python tools/img2simg.py build_rom/system.raw.img build_rom/package/system.PARTITION", shell=True, check=True)
 
     # 10. Package final image
-    out_img = "N1_NextGen_TV_v19_Global_Release.img"
+    out_img = "N1_NextGen_TV_v20_Global_Release.img"
     if os.path.exists(out_img):
         try:
             with open(out_img, "ab"): pass
         except Exception:
             print(f"[!] Warning: {out_img} is currently opened/locked by USB_Burning_Tool!")
-            out_img = "N1_NextGen_TV_v19_Global_Release_Fixed.img"
+            out_img = "N1_NextGen_TV_v20_Global_Release_Fixed.img"
             print(f"[!] Writing to new image file: {out_img}")
 
     print(f"[*] Packaging final firmware: {out_img}...")
@@ -350,4 +347,4 @@ def build_v19_pristine_global():
     print(f"[+] COMPLETE! Generated: {out_img} ({os.path.getsize(out_img)/1024/1024:.2f} MB)")
 
 if __name__ == '__main__':
-    build_v19_pristine_global()
+    build_v20_pristine_global()
