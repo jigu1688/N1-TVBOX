@@ -1,0 +1,599 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cc_root"
+    android:layout_width="@dimen/cc_dialog_width"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_panel_dialog"
+    android:paddingLeft="24dp"
+    android:paddingRight="24dp"
+    android:paddingTop="20dp"
+    android:paddingBottom="18dp"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/cc_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/cc_title"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:fontFamily="monospace"
+            android:textStyle="bold"
+            android:letterSpacing="0.12" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="按返回键关闭"
+            android:textColor="@color/text_muted"
+            android:textSize="13sp"
+            android:fontFamily="monospace" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/cc_subtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/cc_subtitle_loading"
+        android:textColor="@color/text_muted"
+        android:textSize="14sp"
+        android:fontFamily="monospace"
+        android:singleLine="true"
+        android:ellipsize="end" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginBottom="14dp"
+        android:background="@color/divider_subtle" />
+
+    <!-- 2x3 Control Grid -->
+    <LinearLayout
+        android:id="@+id/cc_grid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- Row 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="10dp"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <!-- Network -->
+            <LinearLayout
+                android:id="@+id/cc_tile_net"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/cc_tile_height"
+                android:layout_weight="1"
+                android:layout_marginRight="10dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingLeft="14dp"
+                android:paddingRight="12dp"
+                android:focusable="true"
+                android:clickable="true"
+                android:background="@drawable/bg_card_normal">
+
+                <ImageView
+                    android:layout_width="@dimen/cc_tile_icon_size"
+                    android:layout_height="@dimen/cc_tile_icon_size"
+                    android:src="@drawable/ic_wifi"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@null" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/cc_tile_net_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="17sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:singleLine="true" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="@string/cc_tile_net_sub"
+                        android:textColor="@color/text_dim"
+                        android:textSize="13sp"
+                        android:singleLine="true" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Bluetooth -->
+            <LinearLayout
+                android:id="@+id/cc_tile_bt"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/cc_tile_height"
+                android:layout_weight="1"
+                android:layout_marginRight="10dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingLeft="14dp"
+                android:paddingRight="12dp"
+                android:focusable="true"
+                android:clickable="true"
+                android:background="@drawable/bg_card_normal">
+
+                <ImageView
+                    android:layout_width="@dimen/cc_tile_icon_size"
+                    android:layout_height="@dimen/cc_tile_icon_size"
+                    android:src="@drawable/ic_bluetooth"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@null" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/cc_tile_bt_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="17sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:singleLine="true" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="@string/cc_tile_bt_sub"
+                        android:textColor="@color/text_dim"
+                        android:textSize="13sp"
+                        android:singleLine="true" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- WebPush -->
+            <LinearLayout
+                android:id="@+id/cc_tile_webpush"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/cc_tile_height"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingLeft="14dp"
+                android:paddingRight="12dp"
+                android:focusable="true"
+                android:clickable="true"
+                android:background="@drawable/bg_card_normal">
+
+                <ImageView
+                    android:layout_width="@dimen/cc_tile_icon_size"
+                    android:layout_height="@dimen/cc_tile_icon_size"
+                    android:src="@drawable/ic_upload"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@null" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/cc_tile_webpush_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="17sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:singleLine="true" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="@string/cc_tile_webpush_sub"
+                        android:textColor="@color/text_dim"
+                        android:textSize="13sp"
+                        android:singleLine="true" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Row 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <!-- Clean Memory -->
+            <LinearLayout
+                android:id="@+id/cc_tile_clean"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/cc_tile_height"
+                android:layout_weight="1"
+                android:layout_marginRight="10dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingLeft="14dp"
+                android:paddingRight="12dp"
+                android:focusable="true"
+                android:clickable="true"
+                android:background="@drawable/bg_card_normal">
+
+                <ImageView
+                    android:layout_width="@dimen/cc_tile_icon_size"
+                    android:layout_height="@dimen/cc_tile_icon_size"
+                    android:src="@drawable/ic_clean"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@null" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/cc_tile_clean_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="17sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:singleLine="true" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="@string/cc_tile_clean_sub"
+                        android:textColor="@color/text_dim"
+                        android:textSize="13sp"
+                        android:singleLine="true" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Launcher Prefs -->
+            <LinearLayout
+                android:id="@+id/cc_tile_prefs"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/cc_tile_height"
+                android:layout_weight="1"
+                android:layout_marginRight="10dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingLeft="14dp"
+                android:paddingRight="12dp"
+                android:focusable="true"
+                android:clickable="true"
+                android:background="@drawable/bg_card_normal">
+
+                <ImageView
+                    android:layout_width="@dimen/cc_tile_icon_size"
+                    android:layout_height="@dimen/cc_tile_icon_size"
+                    android:src="@drawable/ic_tune"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@null" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/cc_tile_prefs_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="17sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:singleLine="true" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="@string/cc_tile_prefs_sub"
+                        android:textColor="@color/text_dim"
+                        android:textSize="13sp"
+                        android:singleLine="true" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- System Settings -->
+            <LinearLayout
+                android:id="@+id/cc_tile_settings"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/cc_tile_height"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingLeft="14dp"
+                android:paddingRight="12dp"
+                android:focusable="true"
+                android:clickable="true"
+                android:background="@drawable/bg_card_normal">
+
+                <ImageView
+                    android:layout_width="@dimen/cc_tile_icon_size"
+                    android:layout_height="@dimen/cc_tile_icon_size"
+                    android:src="@drawable/ic_settings"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@null" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/cc_tile_settings_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="17sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:singleLine="true" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="@string/cc_tile_settings_sub"
+                        android:textColor="@color/text_dim"
+                        android:textSize="13sp"
+                        android:singleLine="true" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Collapsible Inline Prefs Section -->
+    <LinearLayout
+        android:id="@+id/cc_prefs_section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:layout_marginTop="14dp"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginBottom="12dp"
+            android:background="@color/divider_subtle" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/cc_prefs_header"
+            android:textColor="@color/text_dim"
+            android:textSize="12.5sp"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.12"
+            android:layout_marginBottom="10dp" />
+
+        <!-- Prefs 3x3 Symmetrical Grid -->
+        <!-- Row 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="10dp"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <TextView
+                android:id="@+id/cc_chip_cols"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:layout_marginRight="10dp"
+                android:gravity="center"
+                android:text="@string/cc_chip_cols_default"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:fontFamily="monospace"
+                android:singleLine="true"
+                android:focusable="true"
+                android:clickable="true"
+                android:background="@drawable/bg_pill_normal" />
+
+            <TextView
+                android:id="@+id/cc_chip_accent"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:layout_marginRight="10dp"
+                android:gravity="center"
+                android:text="@string/cc_chip_accent_default"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:fontFamily="monospace"
+                android:singleLine="true"
+                android:focusable="true"
+                android:clickable="true"
+                android:background="@drawable/bg_pill_normal" />
+
+            <TextView
+                android:id="@+id/cc_chip_screensaver"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/cc_chip_screensaver_default"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:fontFamily="monospace"
+                android:singleLine="true"
+                android:focusable="true"
+                android:clickable="true"
+                android:background="@drawable/bg_pill_normal" />
+        </LinearLayout>
+
+        <!-- Row 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="10dp"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <TextView
+                android:id="@+id/cc_chip_ss_style"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:layout_marginRight="10dp"
+                android:gravity="center"
+                android:text="屏保样式: 翻页钟"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:fontFamily="monospace"
+                android:singleLine="true"
+                android:focusable="true"
+                android:clickable="true"
+                android:background="@drawable/bg_pill_normal" />
+
+            <TextView
+                android:id="@+id/cc_chip_hints"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:layout_marginRight="10dp"
+                android:gravity="center"
+                android:text="@string/cc_chip_hints_default"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:fontFamily="monospace"
+                android:singleLine="true"
+                android:focusable="true"
+                android:clickable="true"
+                android:background="@drawable/bg_pill_normal" />
+
+            <TextView
+                android:id="@+id/cc_chip_cpufreq"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/cc_chip_cpufreq_default"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:fontFamily="monospace"
+                android:singleLine="true"
+                android:focusable="true"
+                android:clickable="true"
+                android:background="@drawable/bg_pill_normal" />
+        </LinearLayout>
+
+        <!-- Row 3 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <TextView
+                android:id="@+id/cc_chip_seconds"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:layout_marginRight="10dp"
+                android:gravity="center"
+                android:text="@string/cc_chip_seconds_default"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:fontFamily="monospace"
+                android:singleLine="true"
+                android:focusable="true"
+                android:clickable="true"
+                android:background="@drawable/bg_pill_normal" />
+
+            <TextView
+                android:id="@+id/cc_chip_hidden"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:layout_marginRight="10dp"
+                android:gravity="center"
+                android:text="@string/cc_chip_hidden_default"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:fontFamily="monospace"
+                android:singleLine="true"
+                android:focusable="true"
+                android:clickable="true"
+                android:background="@drawable/bg_pill_normal" />
+
+            <TextView
+                android:id="@+id/cc_chip_power"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/cc_chip_power_default"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:fontFamily="monospace"
+                android:singleLine="true"
+                android:focusable="true"
+                android:clickable="true"
+                android:background="@drawable/bg_pill_normal" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Status Toast Footer -->
+    <TextView
+        android:id="@+id/cc_status_toast"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:minHeight="22dp"
+        android:gravity="center"
+        android:textColor="@color/accent_cyan"
+        android:textSize="14sp"
+        android:fontFamily="monospace"
+        android:singleLine="true"
+        android:ellipsize="end" />
+</LinearLayout>

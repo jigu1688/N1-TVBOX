@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Minimalist 4-node control / sliders matrix -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E5E7EB"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M4,6h9M17,6h3M4,12h3M11,12h9M4,18h11M19,18h1" />
+    <path
+        android:fillColor="#0B0E14"
+        android:strokeColor="#E5E7EB"
+        android:strokeWidth="1.8"
+        android:pathData="M15,6m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+    <path
+        android:fillColor="#0B0E14"
+        android:strokeColor="#E5E7EB"
+        android:strokeWidth="1.8"
+        android:pathData="M9,12m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+    <path
+        android:fillColor="#0B0E14"
+        android:strokeColor="#E5E7EB"
+        android:strokeWidth="1.8"
+        android:pathData="M17,18m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+</vector>

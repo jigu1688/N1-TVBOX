@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Obsidian rounded square base -->
+    <path
+        android:fillColor="#0B0E14"
+        android:pathData="M10,3h28c3.87,0 7,3.13 7,7v28c0,3.87 -3.13,7 -7,7H10c-3.87,0 -7,-3.13 -7,-7V10c0,-3.87 3.13,-7 7,-7z" />
+    <!-- Inner subtle surface -->
+    <path
+        android:fillColor="#121A27"
+        android:pathData="M11,6h26c2.76,0 5,2.24 5,5v26c0,2.76 -2.24,5 -5,5H11c-2.76,0 -5,-2.24 -5,-5V11c0,-2.76 2.24,-5 5,-5z" />
+    <!-- Crisp cyan accent border -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="1.8"
+        android:pathData="M10.5,4.5h27c3.31,0 6,2.69 6,6v27c0,3.31 -2.69,6 -6,6h-27c-3.31,0 -6,-2.69 -6,-6v-27c0,-3.31 2.69,-6 6,-6z" />
+    <!-- Corner micro-ticks -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M11,11m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0" />
+    <path
+        android:fillColor="#334155"
+        android:pathData="M37,11m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0" />
+    <!-- Terminal prompt chevron > -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M14,17L23,24L14,31" />
+    <!-- Terminal cursor underscore _ -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E5E7EB"
+        android:strokeWidth="3.0"
+        android:strokeLineCap="round"
+        android:pathData="M26,31L34,31" />
+</vector>

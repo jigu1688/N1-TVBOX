@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NextGen 桌面</string>
+
+    <!-- Section Headers -->
+    <string name="section_pinned">常用置顶</string>
+    <string name="section_all_apps">全部应用</string>
+
+    <!-- Hint Bar -->
+    <string name="hint_nav">↑↓←→</string>
+    <string name="hint_nav_label">导航</string>
+    <string name="hint_ok">OK</string>
+    <string name="hint_ok_label">启动</string>
+    <string name="hint_menu">MENU/长按</string>
+    <string name="hint_menu_label">管理</string>
+    <string name="hint_back">BACK</string>
+    <string name="hint_back_label">屏保</string>
+
+    <!-- Control Center -->
+    <string name="cc_title">控制中心</string>
+    <string name="cc_subtitle_loading">正在读取系统状态…</string>
+    <string name="cc_tile_net_title">网络设置</string>
+    <string name="cc_tile_net_sub">Wi-Fi / 以太网</string>
+    <string name="cc_tile_bt_title">蓝牙设备</string>
+    <string name="cc_tile_bt_sub">配对与音频输出</string>
+    <string name="cc_tile_webpush_title">隔空传装</string>
+    <string name="cc_tile_webpush_sub">局域网推送 APK</string>
+    <string name="cc_tile_clean_title">内存清理</string>
+    <string name="cc_tile_clean_sub">释放后台与缓存</string>
+    <string name="cc_tile_prefs_title">桌面设置</string>
+    <string name="cc_tile_prefs_sub">布局 · 主题 · 屏保</string>
+    <string name="cc_tile_settings_title">系统设置</string>
+    <string name="cc_tile_settings_sub">Android 原生设置</string>
+
+    <!-- Prefs Chips -->
+    <string name="cc_prefs_header">桌面设置</string>
+    <string name="cc_chip_cols_default">网格列数: 6</string>
+    <string name="cc_chip_accent_default">强调色: 冰青</string>
+    <string name="cc_chip_screensaver_default">屏保: 10分钟</string>
+    <string name="cc_chip_hints_default">底部提示: 开</string>
+    <string name="cc_chip_cpufreq_default">CPU主频: 关</string>
+    <string name="cc_chip_seconds_default">时钟秒数: 开</string>
+    <string name="cc_chip_hidden_default">已隐藏应用 (0)</string>
+    <string name="cc_chip_power_default">设备信息 / 电源</string>
+
+    <!-- Screensaver -->
+    <string name="ss_hint">心有多宽广，世界就有多大</string>
+    <string name="ss_loading">CPU --°C  ·  RAM --%  ·  OFFLINE</string>
+
+    <!-- Badges -->
+    <string name="badge_pin">置顶</string>
+    <string name="badge_tv">TV</string>
+    <string name="badge_control">系统</string>
+</resources>

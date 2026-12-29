@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_obsidian"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- Top Telemetry & Clock Bar -->
+        <com.nextgen.launcher.TelemetryBarView
+            android:id="@+id/telemetry_bar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/telemetry_bar_height"
+            android:paddingLeft="@dimen/screen_pad_h"
+            android:paddingRight="@dimen/screen_pad_h"
+            android:paddingTop="14dp"
+            android:paddingBottom="8dp"
+            android:clipChildren="false"
+            android:clipToPadding="false" />
+
+        <!-- Subtle 1px horizontal divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginLeft="@dimen/screen_pad_h"
+            android:layout_marginRight="@dimen/screen_pad_h"
+            android:background="@color/divider_subtle" />
+
+        <!-- Main Scrollable Workspace -->
+        <ScrollView
+            android:id="@+id/main_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="false"
+            android:scrollbars="none"
+            android:overScrollMode="never"
+            android:fadingEdge="none"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingLeft="@dimen/screen_pad_h"
+                android:paddingRight="@dimen/screen_pad_h"
+                android:paddingTop="18dp"
+                android:paddingBottom="24dp"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+
+                <!-- Dock Header -->
+                <LinearLayout
+                    android:id="@+id/dock_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="//"
+                        android:textColor="@color/text_faint"
+                        android:textSize="14sp"
+                        android:fontFamily="monospace"
+                        android:layout_marginRight="8dp" />
+
+                    <TextView
+                        android:id="@+id/dock_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/section_pinned"
+                        android:textColor="@color/text_muted"
+                        android:textSize="14sp"
+                        android:fontFamily="monospace"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.12" />
+
+                    <TextView
+                        android:id="@+id/dock_count"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="10dp"
+                        android:textColor="@color/text_dim"
+                        android:textSize="13sp"
+                        android:fontFamily="monospace" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="14dp"
+                        android:background="@color/divider_subtle" />
+                </LinearLayout>
+
+                <!-- Dock Row (up to 6 pinned cards) -->
+                <LinearLayout
+                    android:id="@+id/dock_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="24dp"
+                    android:clipChildren="false"
+                    android:clipToPadding="false" />
+
+                <!-- All Apps Header -->
+                <LinearLayout
+                    android:id="@+id/grid_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="//"
+                        android:textColor="@color/text_faint"
+                        android:textSize="14sp"
+                        android:fontFamily="monospace"
+                        android:layout_marginRight="8dp" />
+
+                    <TextView
+                        android:id="@+id/grid_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/section_all_apps"
+                        android:textColor="@color/text_muted"
+                        android:textSize="14sp"
+                        android:fontFamily="monospace"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.12" />
+
+                    <TextView
+                        android:id="@+id/grid_count"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="10dp"
+                        android:textColor="@color/text_dim"
+                        android:textSize="13sp"
+                        android:fontFamily="monospace" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="14dp"
+                        android:background="@color/divider_subtle" />
+                </LinearLayout>
+
+                <!-- All Apps Grid Rows Container -->
+                <LinearLayout
+                    android:id="@+id/apps_grid_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:clipChildren="false"
+                    android:clipToPadding="false" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Subtle bottom hairline divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginLeft="@dimen/screen_pad_h"
+            android:layout_marginRight="@dimen/screen_pad_h"
+            android:background="@color/divider_subtle" />
+
+        <!-- Bottom Geek Key Hint Bar (overscan-safe, 10-foot legible) -->
+        <LinearLayout
+            android:id="@+id/hint_bar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/hint_bar_height"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="@dimen/screen_pad_h"
+            android:paddingRight="@dimen/screen_pad_h"
+            android:paddingTop="2dp"
+            android:paddingBottom="12dp"
+            android:background="#CC080B10">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="↑↓←→"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:background="@drawable/bg_pill_normal"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" 导航"
+                android:textColor="@color/text_muted"
+                android:textSize="13sp"
+                android:layout_marginRight="20dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="OK"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:background="@drawable/bg_pill_normal"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" 启动"
+                android:textColor="@color/text_muted"
+                android:textSize="13sp"
+                android:layout_marginRight="20dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="菜单 / 长按"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:background="@drawable/bg_pill_normal"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" 管理"
+                android:textColor="@color/text_muted"
+                android:textSize="13sp"
+                android:layout_marginRight="20dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="返回"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:background="@drawable/bg_pill_normal"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" 屏保"
+                android:textColor="@color/text_muted"
+                android:textSize="13sp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NEXTGEN // N1"
+                android:textColor="@color/text_dim"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.14" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

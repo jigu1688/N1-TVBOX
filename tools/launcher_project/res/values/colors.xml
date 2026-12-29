@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Obsidian Terminal Palette -->
+    <color name="bg_obsidian">#0B0E14</color>
+    <color name="bg_pure_black">#000000</color>
+    <color name="bg_dot_matrix">#162030</color>
+
+    <!-- Card & Panel Surfaces -->
+    <color name="card_normal">#121721</color>
+    <color name="card_normal_border">#1F2937</color>
+    <color name="card_focused">#182233</color>
+    <color name="panel_bg">#EE10151F</color>
+    <color name="panel_border">#253041</color>
+    <color name="pill_bg">#111620</color>
+    <color name="pill_border">#1E293B</color>
+    <color name="tile_bg">#141A26</color>
+    <color name="tile_border">#1F2937</color>
+    <color name="divider_subtle">#1A2332</color>
+
+    <!-- Accents (Default Ice Cyan; Emerald / Amber selectable) -->
+    <color name="accent_cyan">#38BDF8</color>
+    <color name="accent_emerald">#34D399</color>
+    <color name="accent_amber">#FBBF24</color>
+    <color name="accent_red">#F87171</color>
+
+    <!-- Text Hierarchy (WCAG AA tuned for 10-foot TV dark room viewing) -->
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#E2E8F0</color>
+    <color name="text_muted">#B8C4D4</color>
+    <color name="text_dim">#8B9CB3</color>
+    <color name="text_faint">#6E7F96</color>
+
+    <!-- Badges -->
+    <color name="badge_bg">#221E293B</color>
+    <color name="badge_stroke">#334155</color>
+    <color name="transparent">#00000000</color>
+</resources>

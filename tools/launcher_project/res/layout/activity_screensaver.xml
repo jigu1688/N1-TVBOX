@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ss_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_pure_black"
+    android:keepScreenOn="true"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:id="@+id/ss_content"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="16dp">
+
+        <!-- STYLE 0: Bold Condensed Flip-Clock (Fliqlo-inspired) -->
+        <LinearLayout
+            android:id="@+id/ss_style_flip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <FrameLayout
+                android:id="@+id/ss_hour_card"
+                android:layout_width="336dp"
+                android:layout_height="324dp"
+                android:background="@drawable/bg_flip_card">
+
+                <TextView
+                    android:id="@+id/ss_time"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="00"
+                    android:textColor="#E6E9EE"
+                    android:textSize="232sp"
+                    android:fontFamily="sans-serif-condensed"
+                    android:textStyle="bold"
+                    android:fontFeatureSettings="tnum"
+                    android:letterSpacing="-0.02"
+                    android:includeFontPadding="false" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:layout_gravity="center_vertical"
+                    android:background="#000000" />
+
+                <TextView
+                    android:id="@+id/ss_meridiem"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|start"
+                    android:layout_marginLeft="22dp"
+                    android:layout_marginBottom="18dp"
+                    android:text="PM"
+                    android:textColor="#9AA3AF"
+                    android:textSize="24sp"
+                    android:fontFamily="sans-serif-condensed"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.06"
+                    android:includeFontPadding="false" />
+            </FrameLayout>
+
+            <View
+                android:layout_width="28dp"
+                android:layout_height="1dp" />
+
+            <FrameLayout
+                android:id="@+id/ss_min_card"
+                android:layout_width="336dp"
+                android:layout_height="324dp"
+                android:background="@drawable/bg_flip_card">
+
+                <TextView
+                    android:id="@+id/ss_minute"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="00"
+                    android:textColor="#E6E9EE"
+                    android:textSize="232sp"
+                    android:fontFamily="sans-serif-condensed"
+                    android:textStyle="bold"
+                    android:fontFeatureSettings="tnum"
+                    android:letterSpacing="-0.02"
+                    android:includeFontPadding="false" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:layout_gravity="center_vertical"
+                    android:background="#000000" />
+
+                <TextView
+                    android:id="@+id/ss_seconds"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:layout_marginRight="22dp"
+                    android:layout_marginBottom="18dp"
+                    android:text="00"
+                    android:textColor="#38BDF8"
+                    android:textSize="24sp"
+                    android:fontFamily="sans-serif-condensed"
+                    android:textStyle="bold"
+                    android:fontFeatureSettings="tnum"
+                    android:includeFontPadding="false" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- STYLE 1: Precision Analog Watch Dial (Braun / Bauhaus) -->
+        <LinearLayout
+            android:id="@+id/ss_style_analog"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <com.nextgen.launcher.AnalogClockView
+                android:id="@+id/ss_analog_clock"
+                android:layout_width="392dp"
+                android:layout_height="392dp" />
+        </LinearLayout>
+
+        <!-- STYLE 2: Airy Minimal Digital (Split Views = ZERO Horizontal Jitter) -->
+        <LinearLayout
+            android:id="@+id/ss_style_minimal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="bottom"
+            android:paddingTop="40dp"
+            android:paddingBottom="40dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/ss_min_hour"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="00"
+                android:textColor="#F1F5F9"
+                android:textSize="196sp"
+                android:fontFamily="sans-serif-light"
+                android:fontFeatureSettings="tnum"
+                android:letterSpacing="0.02"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/ss_min_colon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=":"
+                android:textColor="#D9E2EC"
+                android:textSize="196sp"
+                android:fontFamily="sans-serif-light"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:translationY="-19dp"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/ss_min_minute"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="00"
+                android:textColor="#F1F5F9"
+                android:textSize="196sp"
+                android:fontFamily="sans-serif-light"
+                android:fontFeatureSettings="tnum"
+                android:letterSpacing="0.02"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/ss_min_seconds"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="18dp"
+                android:layout_marginBottom="30dp"
+                android:text="00"
+                android:textColor="#38BDF8"
+                android:textSize="62sp"
+                android:fontFamily="sans-serif-thin"
+                android:fontFeatureSettings="tnum"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+
+        <!-- Shared Date + Live Telemetry -->
+        <TextView
+            android:id="@+id/ss_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="----/--/--  ---"
+            android:textColor="#CBD5E1"
+            android:textSize="22sp"
+            android:fontFamily="sans-serif-medium"
+            android:fontFeatureSettings="tnum"
+            android:letterSpacing="0.08" />
+
+        <TextView
+            android:id="@+id/ss_telemetry"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/ss_loading"
+            android:textColor="#94A3B8"
+            android:textSize="18sp"
+            android:fontFamily="sans-serif"
+            android:fontFeatureSettings="tnum"
+            android:letterSpacing="0.05" />
+
+        <!-- Personal Motto -->
+        <TextView
+            android:id="@+id/ss_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="@string/ss_hint"
+            android:textColor="#B8C4D4"
+            android:textSize="26sp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.24" />
+    </LinearLayout>
+
+    <!-- Subtle Transient Toast Pill (only shown briefly when switching styles with ← / →) -->
+    <TextView
+        android:id="@+id/ss_style_toast"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="28dp"
+        android:paddingLeft="18dp"
+        android:paddingRight="18dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:textColor="#F1F5F9"
+        android:textSize="15sp"
+        android:fontFamily="sans-serif-medium"
+        android:background="@drawable/bg_pill_normal"
+        android:alpha="0"
+        android:visibility="gone" />
+</FrameLayout>

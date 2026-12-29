@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/card_root"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/dock_card_height"
+    android:focusable="true"
+    android:clickable="true"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <!-- Clipped Inner Rounded Surface (guarantees banners never overflow card bounds) -->
+    <FrameLayout
+        android:id="@+id/card_inner"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="1dp"
+        android:clipChildren="true"
+        android:clipToPadding="true"
+        android:background="@color/card_normal">
+
+        <!-- Optional TV Banner Artwork -->
+        <ImageView
+            android:id="@+id/card_banner"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:cropToPadding="true"
+            android:adjustViewBounds="false"
+            android:visibility="gone"
+            android:contentDescription="@null" />
+
+        <!-- Subtle Unfocused Banner Dim Scrim (clears smoothly on focus) -->
+        <View
+            android:id="@+id/card_scrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#380B0E14"
+            android:visibility="gone" />
+
+        <!-- Standard Icon + Title Content -->
+        <LinearLayout
+            android:id="@+id/card_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="8dp">
+
+            <ImageView
+                android:id="@+id/card_icon"
+                android:layout_width="@dimen/dock_icon_size"
+                android:layout_height="@dimen/dock_icon_size"
+                android:scaleType="fitCenter"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:id="@+id/card_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:textColor="@color/text_primary"
+                android:textSize="17sp"
+                android:fontFamily="sans-serif-medium"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+
+        <!-- Subtle Top-Right Monospace Badge (PIN / TV) -->
+        <TextView
+            android:id="@+id/card_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="8dp"
+            android:layout_marginRight="8dp"
+            android:paddingLeft="6dp"
+            android:paddingRight="6dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:text="@string/badge_pin"
+            android:textColor="@color/text_primary"
+            android:textSize="10.5sp"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.06"
+            android:includeFontPadding="false"
+            android:background="@drawable/bg_pill_normal" />
+    </FrameLayout>
+
+    <!-- Crisp Rounded Border / Focus Ring ALWAYS rendered ON TOP of banner artwork -->
+    <View
+        android:id="@+id/card_focus_ring"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:duplicateParentState="false" />
+</FrameLayout>
