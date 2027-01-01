@@ -41,7 +41,7 @@
     <string name="cc_chip_cpufreq_default">CPU主频: 关</string>
     <string name="cc_chip_seconds_default">时钟秒数: 开</string>
     <string name="cc_chip_hidden_default">已隐藏应用 (0)</string>
-    <string name="cc_chip_power_default">设备信息 / 电源</string>
+    <string name="cc_chip_power_default">电源选项</string>
 
     <!-- Screensaver -->
     <string name="ss_hint">心有多宽广，世界就有多大</string>

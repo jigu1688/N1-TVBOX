@@ -454,17 +454,6 @@ public class ControlCenterDialog extends Dialog {
             String sName = (st >= 0 && st < SS_STYLE_NAMES.length) ? SS_STYLE_NAMES[st] : SS_STYLE_NAMES[0];
             mChipSsStyle.setText("屏保样式: " + sName);
         }
-        if (mChipSsStyle != null) {
-            mChipSsStyle.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    int next = (mPrefs.getScreensaverStyle() + 1) % LauncherPrefs.SS_STYLE_COUNT;
-                    mPrefs.setScreensaverStyle(next);
-                    refreshChips();
-                    showStatus("屏保样式: " + SS_STYLE_NAMES[next] + "（屏保内按 ← → 也可切换）");
-                }
-            });
-        }
 
         if (mChipHints != null) {
             mChipHints.setText("底部提示: " + (mPrefs.isShowHints() ? "开" : "关"));
@@ -480,7 +469,7 @@ public class ControlCenterDialog extends Dialog {
             mChipHidden.setText("已隐藏应用 (" + hiddenCount + ")");
         }
         if (mChipPower != null) {
-            mChipPower.setText("电源 / 设备信息");
+            mChipPower.setText("电源选项");
         }
     }
 
@@ -540,24 +529,8 @@ public class ControlCenterDialog extends Dialog {
     }
 
     private void openPowerOrDeviceSettings() {
-        PackageManager pm = getContext().getPackageManager();
-        Intent n1Intent = pm.getLaunchIntentForPackage(PKG_PHICOMM_SETTINGS);
-        if (n1Intent == null) {
-            n1Intent = pm.getLeanbackLaunchIntentForPackage(PKG_PHICOMM_SETTINGS);
-        }
-        if (n1Intent != null) {
-            n1Intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            try {
-                getContext().startActivity(n1Intent);
-                dismiss();
-                return;
-            } catch (Throwable ignored) {
-            }
-        }
-        launchFirstAvailable(new Intent[]{
-                new Intent(Settings.ACTION_DEVICE_INFO_SETTINGS),
-                new Intent(Settings.ACTION_SETTINGS)
-        }, "无法打开电源/设备设置");
+        PowerMenuDialog dialog = new PowerMenuDialog(getContext(), mPrefs);
+        dialog.show();
     }
 
     private void launchFirstAvailable(Intent[] candidates, String failMsg) {

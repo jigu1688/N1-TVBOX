@@ -118,7 +118,7 @@ def build_launcher_apk():
     aligned_apk = os.path.join(temp_proj, 'app_aligned.apk')
     temp_signed_apk = os.path.join(temp_proj, 'app_signed.apk')
 
-    out_root_apk = os.path.join(repo_root, 'NextGen_Launcher_v1.1.apk')
+    out_root_apk = os.path.join(repo_root, 'NextGen_Launcher_v1.2.apk')
     out_tools_apk = os.path.join(tools_dir, 'NextGen_Launcher.apk')
 
     # 1. Compile Resources with aapt2
