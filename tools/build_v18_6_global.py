@@ -1,10 +1,11 @@
 """
-N1 NextGen TV v20 (Pristine Global Edition)
+N1 NextGen TV v21 (Pristine Global Edition)
 =============================================
 - Full microG Ecosystem (Google Account login, FCM push, Google Maps/Auth API)
 - Pure Clean Baseline (No bulky 3rd-party player bloat in system partition)
 - Complete removal of PhiLauncher, PhiCloudBox, PhiDownloader, PhiNas*, and AuroraStore
-- NextGen Geek Launcher v1.1.0 built-in as sole default home (93.64 KB, 3 OLED clocks, live telemetry)
+- NextGen Geek Launcher v1.2.0 built-in as sole default home (97.64 KB, 3 OLED clocks, Power Menu)
+- Unified Safe Sleep across ShutdownActivity + Xiaomi BT remote (0x2717:0x3200) WAKE keylayout
 - WebPush TV built-in (Drag-and-drop 1-click APK installer via browser)
 - 100% stable baseline (WebView 119, NextGen Widget, Perfect TvSettings)
 """
@@ -13,9 +14,9 @@ import subprocess
 import shutil
 import sys
 
-def build_v20_pristine_global():
+def build_v21_pristine_global():
     print("=" * 65)
-    print("  Building N1 NextGen TV v20 (Pristine Global Edition)")
+    print("  Building N1 NextGen TV v21 (Pristine Global Edition)")
     print("=" * 65)
 
     # 1. Update logo.PARTITION
@@ -32,7 +33,7 @@ def build_v20_pristine_global():
     shutil.copy2('extracted_aml/system_root/usr/keylayout/Generic.kl', 'build_rom/system_root/usr/keylayout/Generic.kl')
     shutil.copy2('extracted_aml/system_root/usr/keylayout/Vendor_0001_Product_0001.kl', 'build_rom/system_root/usr/keylayout/Vendor_0001_Product_0001.kl')
 
-    # 4. Prepare Core APKs (NextGen Geek Launcher v1.1.0 Default Home & WebPush)
+    # 4. Prepare Core APKs (NextGen Geek Launcher v1.2.0 Default Home & WebPush)
     os.makedirs('build_rom/system_root/app/NextGenLauncher', exist_ok=True)
     shutil.copy2('tools/NextGen_Launcher.apk', 'build_rom/system_root/app/NextGenLauncher/NextGenLauncher.apk')
 
@@ -291,6 +292,12 @@ def build_v20_pristine_global():
         "set_inode_field /usr/keylayout/Vendor_0001_Product_0001.kl uid 0",
         "set_inode_field /usr/keylayout/Vendor_0001_Product_0001.kl gid 0",
 
+        "rm /usr/keylayout/Vendor_2717_Product_3200.kl",
+        "write build_rom/system_root/usr/keylayout/Vendor_2717_Product_3200.kl /usr/keylayout/Vendor_2717_Product_3200.kl",
+        "set_inode_field /usr/keylayout/Vendor_2717_Product_3200.kl mode 0100644",
+        "set_inode_field /usr/keylayout/Vendor_2717_Product_3200.kl uid 0",
+        "set_inode_field /usr/keylayout/Vendor_2717_Product_3200.kl gid 0",
+
         # --- PHASE 7: Clean Tuned build.prop ---
         "rm /build.prop",
         "write build_rom/system_root/build.prop /build.prop",
@@ -333,13 +340,13 @@ def build_v20_pristine_global():
     subprocess.run("python tools/img2simg.py build_rom/system.raw.img build_rom/package/system.PARTITION", shell=True, check=True)
 
     # 10. Package final image
-    out_img = "N1_NextGen_TV_v20_Global_Release.img"
+    out_img = "N1_NextGen_TV_v21_Global_Release.img"
     if os.path.exists(out_img):
         try:
             with open(out_img, "ab"): pass
         except Exception:
             print(f"[!] Warning: {out_img} is currently opened/locked by USB_Burning_Tool!")
-            out_img = "N1_NextGen_TV_v20_Global_Release_Fixed.img"
+            out_img = "N1_NextGen_TV_v21_Global_Release_Fixed.img"
             print(f"[!] Writing to new image file: {out_img}")
 
     print(f"[*] Packaging final firmware: {out_img}...")
@@ -347,4 +354,4 @@ def build_v20_pristine_global():
     print(f"[+] COMPLETE! Generated: {out_img} ({os.path.getsize(out_img)/1024/1024:.2f} MB)")
 
 if __name__ == '__main__':
-    build_v20_pristine_global()
+    build_v21_pristine_global()

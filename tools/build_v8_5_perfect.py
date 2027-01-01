@@ -4,9 +4,9 @@ import shutil
 
 import sys
 
-def build_v20_domestic():
+def build_v21_domestic():
     print("=" * 65)
-    print("  Building N1 NextGen TV v20 (Domestic Pure Release)")
+    print("  Building N1 NextGen TV v21 (Domestic Pure Release)")
     print("=" * 65)
     sys.path.insert(0, os.path.abspath('tools'))
     
@@ -24,7 +24,7 @@ def build_v20_domestic():
     shutil.copy2('extracted_aml/system_root/usr/keylayout/Generic.kl', 'build_rom/system_root/usr/keylayout/Generic.kl')
     shutil.copy2('extracted_aml/system_root/usr/keylayout/Vendor_0001_Product_0001.kl', 'build_rom/system_root/usr/keylayout/Vendor_0001_Product_0001.kl')
         
-    # 4. Prepare APKs (NextGen Geek Launcher v1.1.0 Default Home & NextGen WebPush)
+    # 4. Prepare APKs (NextGen Geek Launcher v1.2.0 Default Home & NextGen WebPush)
     os.makedirs('build_rom/system_root/app/NextGenLauncher', exist_ok=True)
     shutil.copy2('tools/NextGen_Launcher.apk', 'build_rom/system_root/app/NextGenLauncher/NextGenLauncher.apk')
 
@@ -136,7 +136,7 @@ def build_v20_domestic():
         "set_inode_field /priv-app/Provision/Provision.apk uid 0",
         "set_inode_field /priv-app/Provision/Provision.apk gid 0",
         
-        # --- PHASE 3: Inject NextGen Geek Launcher v1.1.0 (Sole Default Home) ---
+        # --- PHASE 3: Inject NextGen Geek Launcher v1.2.0 (Sole Default Home) ---
         "mkdir /app/NextGenLauncher",
         "write build_rom/system_root/app/NextGenLauncher/NextGenLauncher.apk /app/NextGenLauncher/NextGenLauncher.apk",
         "set_inode_field /app/NextGenLauncher mode 040755",
@@ -296,6 +296,12 @@ def build_v20_domestic():
         "set_inode_field /usr/keylayout/Vendor_0001_Product_0001.kl mode 0100644",
         "set_inode_field /usr/keylayout/Vendor_0001_Product_0001.kl uid 0",
         "set_inode_field /usr/keylayout/Vendor_0001_Product_0001.kl gid 0",
+
+        "rm /usr/keylayout/Vendor_2717_Product_3200.kl",
+        "write build_rom/system_root/usr/keylayout/Vendor_2717_Product_3200.kl /usr/keylayout/Vendor_2717_Product_3200.kl",
+        "set_inode_field /usr/keylayout/Vendor_2717_Product_3200.kl mode 0100644",
+        "set_inode_field /usr/keylayout/Vendor_2717_Product_3200.kl uid 0",
+        "set_inode_field /usr/keylayout/Vendor_2717_Product_3200.kl gid 0",
         
         # --- PHASE 8: Inject Tuned build.prop ---
         "rm /build.prop",
@@ -338,13 +344,13 @@ def build_v20_domestic():
     subprocess.run("python tools/img2simg.py build_rom/system.raw.img build_rom/package/system.PARTITION", shell=True, check=True)
     
     # 9. Package final image
-    out_img = "N1_NextGen_TV_v20_Domestic_Release.img"
+    out_img = "N1_NextGen_TV_v21_Domestic_Release.img"
     if os.path.exists(out_img):
         try:
             with open(out_img, "ab"): pass
         except Exception:
             print(f"[!] Warning: {out_img} is currently opened/locked by USB_Burning_Tool!")
-            out_img = "N1_NextGen_TV_v20_Domestic_Release_Fixed.img"
+            out_img = "N1_NextGen_TV_v21_Domestic_Release_Fixed.img"
             print(f"[!] Writing to new image file: {out_img}")
 
     print(f"[*] Packaging final firmware: {out_img}...")
@@ -352,4 +358,4 @@ def build_v20_domestic():
     print(f"[+] COMPLETE! Generated: {out_img} ({os.path.getsize(out_img)/1024/1024:.2f} MB)")
 
 if __name__ == '__main__':
-    build_v20_domestic()
+    build_v21_domestic()

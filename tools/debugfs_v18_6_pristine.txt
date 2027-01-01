@@ -198,6 +198,11 @@ write build_rom/system_root/usr/keylayout/Vendor_0001_Product_0001.kl /usr/keyla
 set_inode_field /usr/keylayout/Vendor_0001_Product_0001.kl mode 0100644
 set_inode_field /usr/keylayout/Vendor_0001_Product_0001.kl uid 0
 set_inode_field /usr/keylayout/Vendor_0001_Product_0001.kl gid 0
+rm /usr/keylayout/Vendor_2717_Product_3200.kl
+write build_rom/system_root/usr/keylayout/Vendor_2717_Product_3200.kl /usr/keylayout/Vendor_2717_Product_3200.kl
+set_inode_field /usr/keylayout/Vendor_2717_Product_3200.kl mode 0100644
+set_inode_field /usr/keylayout/Vendor_2717_Product_3200.kl uid 0
+set_inode_field /usr/keylayout/Vendor_2717_Product_3200.kl gid 0
 rm /build.prop
 write build_rom/system_root/build.prop /build.prop
 set_inode_field /build.prop mode 0100644
